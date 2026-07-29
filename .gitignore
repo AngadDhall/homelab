@@ -1,1 +1,33 @@
+# Environment files
+.env
+.env.*
 
+# Keys
+*.pem
+*.key
+*.crt
+id_rsa
+id_ed25519
+
+# SSH
+.ssh/
+
+# Docker
+docker/**/data/
+docker/**/config/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# JetBrains
+.idea/
+
+# Temporary
+tmp/
+temp/
