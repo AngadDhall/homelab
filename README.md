@@ -2,7 +2,7 @@
 
 A personal homelab built on Fedora Server 44 to learn Linux system administration, containerization, networking, self-hosting, and infrastructure management.
 
-This project serves both as a daily-use personal server, and a platform on which to learn more about networking and Linux.
+The server currently hosts several self-hosted services including Jellyfin, Nextcloud, and Uptime Kuma, and is remotely administered through SSH and Tailscale. This project serves both as a daily-use personal server and a platform on which to learn more about networking and Linux.
 
 ---
 
@@ -16,6 +16,19 @@ This project serves both as a daily-use personal server, and a platform on which
 
 ---
 
+## Why This Project?
+
+This homelab was built as a long-term learning environment for Linux system administration, networking, containerization, and self-hosting. Rather than deploying services on cloud infrastructure, I chose to repurpose an older laptop into a headless Fedora Server to gain experience managing real hardware, maintaining long-running services, and documenting infrastructure decisions.
+
+The server also serves practical daily-use purposes, including personal media streaming, secure remote access, and private cloud storage.
+
+---
+
+## Screenshots
+*(Coming soon)*
+
+---
+
 ## Hardware
 
 | Component | Specification |
@@ -25,20 +38,21 @@ This project serves both as a daily-use personal server, and a platform on which
 | GPU | Nvidia RTX 3070m |
 | Memory | 16 GB DDR4 |
 | Storage | 1 TB NVMe SSD |
-| OS | Fedora Server |
+| Operating System | Fedora Server 44 |
 
 ---
 
-## Software stack 
+## Software Stack 
 
-- Fedora Server
-- Docker
+- Fedora Server 44
+- Docker Engine
 - Docker Compose
 - Tailscale
 - Jellyfin
 - Nextcloud
 - Uptime Kuma
 - Cockpit
+- OpenSSH
 - WinSCP (SFTP)
 
 ---
@@ -47,27 +61,35 @@ This project serves both as a daily-use personal server, and a platform on which
 
 | Service | Purpose |
 |---------|---------|
-| Jellyfin | Music and Media Streaming |
+| Docker Compose | Container orchestration |
+| Jellyfin | Music and media streaming |
 | Nextcloud | Personal cloud storage |
-| Uptime Kuma | Service Monitoring |
-| Cockpit | Web-based Server Administration |
-| SSH | Remote Administration |
+| Uptime Kuma | Service monitoring |
+| Cockpit | Web-based server administration |
+| SSH | Remote administration |
 | SFTP | Secure file transfer |
+
+All services are deployed as isolated Docker containers using Docker Compose and persistent volumes for data storage.
 
 --- 
 
 ## Network Overview
 
-Macbook 
-- SSH
-- SFTP
-- Tailscale
-
-Fedora Server 
-- Jellyfin
-- Nextcloud
-- Uptime Kuma
-- Docker
+```text
+                 Internet
+                     │
+        Apartment Network / Router
+                     │
+             Fedora Server
+             ├──────────────┐
+             │              │
+        Docker Engine    Tailscale
+             │              │
+    ├── Jellyfin       MacBook
+    ├── Nextcloud      Windows PC
+    ├── Uptime Kuma    iPhone
+    └── Cockpit
+```
 
 ---
 
@@ -78,8 +100,10 @@ Current security practices include:
 - Remote access through Tailscale
 - Fedora firewall
 - Docker container isolation
-- Minimal exposed services
+- No intentionally exposed public services (remote access is provided via Tailscale)
 - Regular system updates
+
+The server is intended for private use and is not directly exposed to the public Internet.
 
 Future improvements:
 
@@ -94,14 +118,15 @@ Future improvements:
 # Skills Demonstrated
 
 - Linux system administration
-- Docker Compose
-- Container networking
+- Docker & Docker Compose
+- Containerized application deployment
+- Networking fundamentals
+- Infrastructure monitoring
+- Secure remote administration
 - Self-hosting
-- Remote administration
-- Secure file transfers
-- Service monitoring
-- Infrastructure documentation
-- Troubleshooting
+- Storage management
+- Troubleshooting and debugging
+- Technical documentation
 
 ---
 
@@ -109,43 +134,68 @@ Future improvements:
 
 ### Version 1.0
 
-- Fedora Server installation
-- Docker environment
-- Jellyfin
-- Nextcloud
-- Uptime Kuma
-- Tailscale
-- SFTP
+- Headless Fedora Server
+- Docker Compose infrastructure
+- Jellyfin media server
+- Nextcloud deployment
+- Uptime Kuma monitoring
+- Secure remote access with Tailscale
+- SSH and SFTP administration
 
-### Planned
+### Version 1.1
+
+- Improve documentation
+- Learn Nextcloud administration
+- Configure automatic updates
+
+## Version 2.0
 
 - NAS integration
 - Automated backups
-- Learn Nextcloud administration
-- Improve documentation
-- Infrastructure diagrams
+- Pi-hole or AdGuard Home
+- Reverse proxy (optional)
+
+---
+
+## Current Status
+
+**Version:** 1.0
+
+**Status:** Stable (Personal Use)
 
 ---
 
 # Repository Structure
 
-docks/
-docker/
-diagrams/
-screenshots/
+`docs/`          Project documentation
+`docker/`        Docker Compose configurations
+`diagrams/`      Network and architecture diagrams
+`screenshots/`   Images of deployed services
 
-Documentation for each subsystem is available in the 'docs/' directory.
+Documentation for each subsystem is available in the `docs/` directory.
 
 ---
 
 # Lessons Learned
 
-During this project I learned:
-- Docker networking differs from host networking
-- Tailscale provides secure remote access without port forwarding
-- Container volumes require careful planning for persistent data
-- Reverse proxies are most effective when paired with proper DNS and hostnames.
-- Good documentation is just as important as a functional deployment.
+Key lessons from this project include:
+- Docker networking differs from traditional host networking.
+- Tailscale enables secure remote access without port forwarding.
+- Persistent container volumes require careful storage planning.
+- Reverse proxies work best with proper DNS and hostnames.
+- Clear documentation is just as important as a functional deployment.
+
+---
+
+## Technical Highlights
+- Headless Fedora Server deployment
+- Docker Compose for service orchestration
+- Persistent container storage
+- Secure remote access through Tailscale
+- SSH/SFTP administration
+- Service health monitoring with Uptime Kuma
+- Self-hosted media streaming with Jellyfin
+- Private cloud storage with Nextcloud
 
 ---
 
