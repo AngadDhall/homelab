@@ -2,7 +2,7 @@
 
 A personal homelab built on Fedora Server 44 focused on Linux system administration, containerization, networking, infrastructure security, and self-hosted services.
 
-The infrastructure runs on a repurposed laptop hardware and uses Docker Compose to deploy and manage a collection of self-hosted applications. Remote administration and service access are handled through Tailscale, with an emphasis on minimizing network exposure and hardening containerized workloads.
+The infrastructure runs on repurposed laptop hardware and uses Docker Compose to deploy and manage a collection of self-hosted applications. Remote administration and service access are handled through Tailscale, with an emphasis on minimizing network exposure and hardening containerized workloads.
 
 This repository documents the architecture, configuration, security practices, and ongoing maintenance of the homelab.
 
