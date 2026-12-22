@@ -1,10 +1,16 @@
+```gitignore
 # Environment files
 .env
 .env.*
+!.env.example
 
-# Keys
+# Private keys and certificates
 *.pem
 *.key
+*.p12
+*.pfx
+*.jks
+*.keystore
 *.crt
 id_rsa
 id_ed25519
@@ -12,12 +18,25 @@ id_ed25519
 # SSH
 .ssh/
 
-# Docker
+# Docker application data and configuration
 docker/**/data/
 docker/**/config/
 
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
 # Logs
 *.log
+
+# Backups and archives
+*.bak
+*.backup
+*.old
+*.tar
+*.tar.gz
+*.zip
 
 # macOS
 .DS_Store
@@ -28,6 +47,12 @@ docker/**/config/
 # JetBrains
 .idea/
 
-# Temporary
+# Temporary files and directories
 tmp/
 temp/
+
+# Swap files
+*.swp
+*.swo
+*~
+```
