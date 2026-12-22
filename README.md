@@ -13,7 +13,7 @@ This repository documents the architecture, configuration, security practices, a
 - Develop practical Linux administration skills through managing a headless Fedora Server.
 - Gain experience deploying and maintaining containerized applications using Docker and Docker Compose.
 - Design and manage network infrastructure for remote access and service isolation.
-- Implement security patches for host systems and containerized workloads.
+- Implement infrastructure security for host systems and containerized workloads.
 - Build and maintain reliable self-hosted services using persistent storage.
 - Document infrastructure architecture, configuration, troubleshooting, and security decisions.
 
@@ -30,7 +30,7 @@ This repository documents the architecture, configuration, security practices, a
 |-----------|---------------|
 | Host | 2021 Razer Blade 14 |
 | CPU | AMD Ryzen 9 5900HX |
-| GPU | Nvidia GeForce RTX 3070 Laptop GPU |
+| GPU | NVIDIA GeForce RTX 3070 Laptop GPU |
 | Memory | 16 GB DDR4 |
 | Storage | 1 TB NVMe SSD |
 | Operating System | Fedora Server 44 |
@@ -44,10 +44,11 @@ This repository documents the architecture, configuration, security practices, a
 | Operating System | Fedora Server 44 |
 | Containerization | Docker Engine, Docker Compose |
 | Networking & Remote Access | Tailscale, OpenSSH |
-| File Synchronization | Syncthing |
-| System Administration | Linux, systemd, firewalld |
-| Container Security | Read-only root filesystems, Docker security options |
+| Network Security | firewalld |
+| System Administration | Linux, systemd |
+| Container Security | Read-only root filesystems, no-new-privileges |
 | Infrastructure Monitoring | Uptime Kuma |
+| File Synchronization | Syncthing |
 
 ---
 
