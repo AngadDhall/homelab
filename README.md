@@ -10,11 +10,12 @@ This repository documents the architecture, configuration, security practices, a
 
 ## Project Goals
 
-- Learn Linux system administration
-- Gain experience with Docker and Docker Compose
-- Build and maintain self-hosted services
-- Learn networking concepts and secure remote access
-- Document infrastructure as a portfolio project
+- Develop practical Linux administration skills through managing a headless Fedora Server.
+- Gain experience deploying and maintaining containerized applications using Docker and Docker Compose.
+- Design and manage network infrastructure for remote access and service isolation.
+- Implement security patches for host systems and containerized workloads.
+- Build and maintain reliable self-hosted services using persistent storage.
+- Document infrastructure architecture, configuration, troubleshooting, and security decisions.
 
 ---
 
