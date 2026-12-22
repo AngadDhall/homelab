@@ -70,13 +70,15 @@ This repository documents the architecture, configuration, security practices, a
 
 | Service | Purpose |
 |---------|---------|
-| Docker Compose | Container orchestration |
-| Jellyfin | Music and media streaming |
-| Nextcloud | Personal cloud storage |
-| Uptime Kuma | Service monitoring |
-| Cockpit | Web-based server administration |
-| SSH | Remote administration |
-| SFTP | Secure file transfer |
+| Filebrowser Quantum | Web-based file management and access to server storage. |
+| Immich | Self-hosted photo and video management and backup. |
+| Jellyfun | Self-hosted media streaming and management. |
+| Navidrome | Self-hosted music streaming server. |
+| Radicale | Lightweight CalDAV and CardDAV server for calendar and contact synchronization. |
+| slskd | Web-based client for the Soulseek P2P file-sharing network. |
+| Syncthing | Continuous file synchronization between devices. |
+| Vikunja | Self-hosted task and project management. |
+| Uptime Kuma | Self-hosted service availability monitoring. |
 
 All services are deployed as isolated Docker containers using Docker Compose and persistent volumes for data storage.
 
