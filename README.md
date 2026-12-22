@@ -19,14 +19,6 @@ This repository documents the architecture, configuration, security practices, a
 
 ---
 
-## Why This Project?
-
-This homelab was built as a long-term learning environment for Linux system administration, networking, containerization, and self-hosting. Rather than deploying services on cloud infrastructure, I chose to repurpose an older laptop into a headless Fedora Server to gain experience managing real hardware, maintaining long-running services, and documenting infrastructure decisions.
-
-The server also serves practical daily-use purposes, including personal media streaming, secure remote access, and private cloud storage.
-
----
-
 ## Screenshots
 *(Coming soon)*
 
