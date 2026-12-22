@@ -81,14 +81,14 @@ All services are deployed as isolated Docker containers using Docker Compose and
         Apartment Network / Router
                      │
              Fedora Server
-             ├──────────────┐
-             │              │
-        Docker Engine    Tailscale
-             │              │
-    ├── Jellyfin       MacBook
-    ├── Nextcloud      Windows PC
-    ├── Uptime Kuma    iPhone
-    └── Cockpit
+             ├────────────────────┐
+             │                    │
+        Docker Engine         Tailscale
+             │                    │
+             ├── Jellyfin      MacBook
+             ├── Nextcloud     Windows PC
+             ├── Uptime Kuma   iPhone
+             └── Cockpit
 ```
 
 ---
