@@ -54,8 +54,8 @@ flowchart TB
     Mac --> TS
     Desktop --> TS
     Other --> TS
-    TS --> Firewall
-    Firewall --> Serve
+    TS --> Serve
+    Firewall -.-> Serve
 
     Serve --> P1 --> Nav
     Serve --> P2 --> Jelly
