@@ -46,7 +46,7 @@ This repository documents the architecture, configuration, security practices, a
 | Networking & Remote Access | Tailscale, OpenSSH |
 | Network Security | firewalld |
 | System Administration | Linux, systemd |
-| Container Security | Read-only root filesystems, no-new-privileges |
+| Container Security | Read-only root filesystems, no-new-privileges, seccomp |
 | Infrastructure Monitoring | Uptime Kuma |
 | File Synchronization | Syncthing |
 
