@@ -12,7 +12,6 @@ Tailscale Serve provides HTTPS access to web applications by forwarding requests
 flowchart TB
     subgraph Clients["Authorized Client Devices"]
         Mac["MacBook Pro"]
-        Desktop["Desktop PC"]
         Other["Other Authorized Devices"]
     end
 
@@ -21,7 +20,8 @@ flowchart TB
     end
 
     subgraph Host["Fedora Server Host"]
-        Firewall["firewalld"]
+        Firewall["firewalld<br/>Host Firewall"]
+
         Serve["Tailscale Serve<br/>HTTPS Endpoints"]
 
         subgraph Local["Host Loopback Interface"]
@@ -52,10 +52,8 @@ flowchart TB
     end
 
     Mac --> TS
-    Desktop --> TS
     Other --> TS
     TS --> Serve
-    Firewall -.-> Serve
 
     Serve --> P1 --> Nav
     Serve --> P2 --> Jelly
@@ -74,7 +72,7 @@ flowchart TB
     classDef host fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef service fill:#fef3c7,stroke:#d97706,color:#78350f
 
-    class Mac,Desktop,Other client
+    class Mac,Other client
     class TS network
     class Firewall,Serve,Docker host
     class Nav,Jelly,Kuma,FB,Syn,Slsk,Imm,Rad,Vik service
@@ -83,10 +81,10 @@ flowchart TB
 ## 3. Network Design
 
 - **Tailscale:** Provides private connectivity between authorized client devices and the server.
-- **firewalld:** Provides host-level firewall management.
+- **firewalld:** Provides host-level firewall management and traffic policy. It is separate from the application request path shown in the diagram.
 - **Tailscale Serve:** Handles HTTPS access and proxies requests to local application endpoints.
 - **Docker Engine:** Manages container networking and application deployment.
-- **Loopback bindings:** Restrict the listed web application ports to the host's local interface.
+- **Loopback bindings:** The listed web application ports are bound to the host's local interface, rather than being directly exposed on the host's network interfaces.
 
 Syncthing and slskd are represented by their web interfaces only. Their other communication protocols and published ports are not represented in this diagram.
 
