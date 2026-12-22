@@ -44,8 +44,8 @@ This repository documents the architecture, configuration, security practices, a
 | Operating System | Fedora Server 44 |
 | Containerization | Docker Engine, Docker Compose |
 | Networking & Remote Access | Tailscale, OpenSSH |
-| Network Security | firewalld |
-| Container Security | Read-only root filesystems, no-new-privileges, Docker's default seccomp profile |
+| Network Security | `firewalld` |
+| Container Security | Read-only root filesystems, `no-new-privileges`, Docker's default `seccomp` profile |
 | Infrastructure Monitoring | Uptime Kuma |
 | File Synchronization | Syncthing |
 
@@ -62,8 +62,8 @@ This repository documents the architecture, configuration, security practices, a
 | Radicale | Lightweight CalDAV and CardDAV server for calendar and contact synchronization. |
 | slskd | Web-based client for the Soulseek P2P file-sharing network. |
 | Syncthing | Continuous file synchronization between devices. |
-| Vikunja | Self-hosted task and project management. |
 | Uptime Kuma | Self-hosted service availability monitoring. |
+| Vikunja | Self-hosted task and project management. |
 
 All services are deployed using Docker Compose, with persistent storage configured for application data.
 
@@ -107,12 +107,12 @@ Security is a consideration across the homelab's network infrastructure, host co
 | SSH | Root login disabled; SSH key-based authentication; SSH access restricted to the tailnet. |
 | Container Filesystems | Read-only root filesystems enabled for containerized services. |
 | Container Privileges | `no-new-privileges` enabled where supported. |
-| System Call Filtering | Docker's default seccomp profile applied to containerized processes. |
+| System Call Filtering | Docker's default `seccomp` profile applied to containerized processes. |
 | Web Access | HTTPS provided through Tailscale Serve. |
 
 These measures reduce the homelab's attack surface and limit the privileges available to containerized applications.
 
-###Future improvements:
+### Future improvements:
 
 | Improvement | Rationale |
 |---------|---------|
@@ -135,7 +135,7 @@ These measures reduce the homelab's attack surface and limit the privileges avai
 
 ---
 
-## Roadmap
+## Version History & Roadmap
 
 ### Version 1.0
 
@@ -153,13 +153,37 @@ These measures reduce the homelab's attack surface and limit the privileges avai
 - Learn Nextcloud administration
 - Configure automatic updates
 
-### Version 1.2
+### Version 1.2 (Current)
 
-- Made adjustments to deployed services
-- SSH Key generated
-- 
+Infrastructure and Services
 
-## Version 2.0
+- Migrated from Filebrowser to Filebrowser Quantum
+- Expanded self-hosted application stack with Immich, Navidrome, Radicale, slskd, and Vikunja.
+- Removed Nextcloud from the active deployment.
+- Updated Uptime Kuma from version 1 to version 2 while retaining existing monitoring data.
+- Refined Docker Compose configurations and service networking.
+
+Network and Remote Access
+
+- Standardized Tailscale as the exclusive access method for all client devices.
+- Configured Tailscale Serve to provide HTTPS access to supported web applications.
+- Restricted SSH administration to the tailnet.
+- Disabled SSH root login and configured key-based authentication.
+
+Container Security
+
+- Enabled read-only root filesystems across deployed containers.
+- Implemented `no-new-privileges` where supported.
+- Verified active `seccomp` filtering across running containers using Docker's default profile.
+- Reviewed and refined container configurations to maintain application compatibility with security restrictions.
+
+Documentation
+
+- Expanded project documentation covering infrastructure, networking, and security.
+- Updated the README to reflect the current deployment and architecture.
+- Organized repository directories for Docker configurations, diagrams, documentation, and screenshots.
+
+### Version 2.0 (Planned)
 
 - NAS integration
 - Automated backups
@@ -179,6 +203,7 @@ The core server infrastructure and self-hosted services are deployed and functio
 
 # Repository Structure
 
+```text
 homelab/
 ├── diagrams/       # Network and infrastructure diagrams
 ├── docker/         # Docker Compose configurations
@@ -187,6 +212,7 @@ homelab/
 ├── .gitignore
 ├── LICENSE
 └── README.md
+```
 
 ---
 
@@ -195,7 +221,7 @@ homelab/
 - Docker container networking and host networking require different approaches to connectivity and troubleshooting.
 - Tailscale enables private remote access without requiring router configuration or public port forwarding.
 - Read-only container filesystems require careful management of writable mounts and application data.
-- Container security involves multiple independent controls, including seccomp filtering and privilege restrictions.
+- Container security involves multiple independent controls, including `seccomp` filtering and privilege restrictions.
 - Persistent storage and application configuration must be considered when updating or migrating containerized services.
 - Infrastructure maintenance requires balancing security hardening with application compatibility and reliability.
 - Clear documentation makes infrastructure easier to maintain, troubleshoot, and reproduce.
@@ -208,7 +234,7 @@ homelab/
 - Separate Docker networks for individual application stacks.
 - Tailnet-only remote access through Tailscale, with HTTPS service access provided by Tailscale Serve.
 - SSH hardening with root login disabled and key-based authentication.
-- Container hardening through read-only root filesystems, no-new-privileges, and Docker's default seccomp profile.
+- Container hardening through read-only root filesystems, `no-new-privileges`, and Docker's default `seccomp` profile.
 - Persistent storage configuration for containerized applications.
 - Service availability monitoring with Uptime Kuma.
 
