@@ -37,7 +37,7 @@ This repository documents the architecture, configuration, security practices, a
 
 ---
 
-## Software Stack 
+## Software Stack
 
 | Category | Technologies |
 |-----------|---------------|
@@ -77,21 +77,39 @@ Tailscale provides connectivity between the Fedora Server and authorized client 
 
 SSH is used for remote server administration, while Tailscale Serve provides HTTPS access to supported web applications. Docker handles application deployment and container networking through separate Compose-managed networks.
 
-```text
-                         Internet
-                            |
-                      Home Router
-                            |
-                     Fedora Server 44
-                       /          \
-                      /            \
-               Docker Engine      Tailscale
-                    |                 |
-             Docker Compose        Tailnet
-                Networks           /  |  \
-                  |               /   |   \
-             Self-Hosted      MacBook PC  iPhone
-               Services
+```mermaid
+flowchart TB
+    subgraph Host["Fedora Server 44"]
+        Server["Fedora Server<br/>Host System"]
+
+        Server --> Docker["Docker Engine"]
+        Docker --> Compose["Docker Compose"]
+        Compose --> Networks["Separate Compose Networks"]
+        Networks --> Services["Self-Hosted Services"]
+
+        Server --> TS["Tailscale"]
+        Server --> SSH["OpenSSH"]
+        TS --> Serve["Tailscale Serve"]
+        Serve --> Services
+    end
+
+    subgraph Tailnet["Private Tailscale Network"]
+        Mac["MacBook"]
+        PC["Desktop PC"]
+        Phone["iPhone"]
+    end
+
+    Mac <-.-> TS
+    PC <-.-> TS
+    Phone <-.-> TS
+
+    Mac -. SSH administration .-> SSH
+
+    classDef host fill:#dce9f9,stroke:#37699b,color:#172b43
+    classDef network fill:#e5f1e7,stroke:#47804e,color:#18351d
+
+    class Server,Docker,Compose,Networks,Services,SSH host
+    class TS,Serve,Mac,PC,Phone network
 ```
 
 ---
@@ -107,12 +125,12 @@ Security is a consideration across the homelab's network infrastructure, host co
 | SSH | Root login disabled; SSH key-based authentication; SSH access restricted to the tailnet. |
 | Container Filesystems | Read-only root filesystems enabled for containerized services. |
 | Container Privileges | `no-new-privileges` enabled where supported. |
-| System Call Filtering | Docker's default `seccomp` profile applied to containerized processes. |
+| System Call Filtering | Docker `seccomp` filtering enabled using the default profile. |
 | Web Access | HTTPS provided through Tailscale Serve. |
 
 These measures reduce the homelab's attack surface and limit the privileges available to containerized applications.
 
-### Future improvements:
+### Future Improvements
 
 | Improvement | Rationale |
 |---------|---------|
@@ -123,10 +141,10 @@ These measures reduce the homelab's attack surface and limit the privileges avai
 
 ---
 
-# Skills Demonstrated
+## Skills Demonstrated
 
 - Linux system administration and headless server management.
-- Docker & Docker Compose deployment and maintenance.
+- Docker and Docker Compose deployment and maintenance.
 - Network configuration and private remote access.
 - Host firewall configuration and SSH hardening.
 - Persistent storage management.
@@ -149,35 +167,35 @@ These measures reduce the homelab's attack surface and limit the privileges avai
 
 ### Version 1.1
 
-- Improve documentation
-- Learn Nextcloud administration
-- Configure automatic updates
+- Improved project documentation.
+- Expanded familiarity with Nextcloud administration.
+- Configured automatic update procedures.
 
 ### Version 1.2 (Current)
 
-Infrastructure and Services
+**Infrastructure and Services**
 
-- Migrated from Filebrowser to Filebrowser Quantum
+- Migrated from Filebrowser to Filebrowser Quantum.
 - Expanded self-hosted application stack with Immich, Navidrome, Radicale, slskd, and Vikunja.
 - Removed Nextcloud from the active deployment.
 - Updated Uptime Kuma from version 1 to version 2 while retaining existing monitoring data.
 - Refined Docker Compose configurations and service networking.
 
-Network and Remote Access
+**Network and Remote Access**
 
 - Standardized Tailscale as the exclusive access method for all client devices.
 - Configured Tailscale Serve to provide HTTPS access to supported web applications.
 - Restricted SSH administration to the tailnet.
 - Disabled SSH root login and configured key-based authentication.
 
-Container Security
+**Container Security**
 
 - Enabled read-only root filesystems across deployed containers.
 - Implemented `no-new-privileges` where supported.
-- Verified active `seccomp` filtering across running containers using Docker's default profile.
+- Verified that `seccomp` filtering is active across running containers, with Docker's default profile in use.
 - Reviewed and refined container configurations to maintain application compatibility with security restrictions.
 
-Documentation
+**Documentation**
 
 - Expanded project documentation covering infrastructure, networking, and security.
 - Updated the README to reflect the current deployment and architecture.
@@ -201,7 +219,7 @@ The core server infrastructure and self-hosted services are deployed and functio
 
 ---
 
-# Repository Structure
+## Repository Structure
 
 ```text
 homelab/
@@ -216,7 +234,7 @@ homelab/
 
 ---
 
-# Lessons Learned
+## Lessons Learned
 
 - Docker container networking and host networking require different approaches to connectivity and troubleshooting.
 - Tailscale enables private remote access without requiring router configuration or public port forwarding.
@@ -240,6 +258,6 @@ homelab/
 
 ---
 
-## License 
+## License
 
 Licensed under the [MIT License](LICENSE).
