@@ -125,16 +125,13 @@ These measures reduce the homelab's attack surface and limit the privileges avai
 
 # Skills Demonstrated
 
-- Linux system administration
-- Docker & Docker Compose
-- Containerized application deployment
-- Networking fundamentals
-- Infrastructure monitoring
-- Secure remote administration
-- Self-hosting
-- Storage management
-- Troubleshooting and debugging
-- Technical documentation
+- Linux system administration and headless server management.
+- Docker & Docker Compose deployment and maintenance.
+- Network configuration and private remote access.
+- Host firewall configuration and SSH hardening.
+- Persistent storage management.
+- Infrastructure monitoring and troubleshooting.
+- Technical documentation and configuration management.
 
 ---
 
@@ -156,54 +153,64 @@ These measures reduce the homelab's attack surface and limit the privileges avai
 - Learn Nextcloud administration
 - Configure automatic updates
 
+### Version 1.2
+
+- Made adjustments to deployed services
+- SSH Key generated
+- 
+
 ## Version 2.0
 
 - NAS integration
 - Automated backups
 - Pi-hole or AdGuard Home
-- Reverse proxy (optional)
 
 ---
 
 ## Current Status
 
-**Version:** 1.0
+**Version:** 1.2
 
-**Status:** Stable (Personal Use)
+**Status:** Operational - Personal Use
+
+The core server infrastructure and self-hosted services are deployed and functioning. Ongoing work is focused on documentation, architecture diagrams, and future infrastructure improvements.
 
 ---
 
 # Repository Structure
 
-`docs/`          Project documentation
-`docker/`        Docker Compose configurations
-`diagrams/`      Network and architecture diagrams
-`screenshots/`   Images of deployed services
-
-Documentation for each subsystem is available in the `docs/` directory.
+`homelab/
+├── diagrams/       # Network and infrastructure diagrams
+├── docker/         # Docker Compose configurations
+├── docs/           # Technical documentation
+├── screenshots/    # Screenshots of deployed services
+├── .gitignore
+├── LICENSE
+└── README.md`
 
 ---
 
 # Lessons Learned
 
-Key lessons from this project include:
-- Docker networking differs from traditional host networking.
-- Tailscale enables secure remote access without port forwarding.
-- Persistent container volumes require careful storage planning.
-- Reverse proxies work best with proper DNS and hostnames.
-- Clear documentation is just as important as a functional deployment.
+- Docker container networking and host networking require different approaches to connectivity and troubleshooting.
+- Tailscale enables private remote access without requiring router configuration or public port forwarding.
+- Read-only container filesystems require careful management of writable mounts and application data.
+- Container security involves multiple independent controls, including seccomp filtering and privilege restrictions.
+- Persistent storage and application configuration must be considered when updating or migrating containerized services.
+- Infrastructure maintenance requires balancing security hardening with application compatibility and reliability.
+- Clear documentation makes infrastructure easier to maintain, troubleshoot, and reproduce.
 
 ---
 
 ## Technical Highlights
-- Headless Fedora Server deployment
-- Docker Compose for service orchestration
-- Persistent container storage
-- Secure remote access through Tailscale
-- SSH/SFTP administration
-- Service health monitoring with Uptime Kuma
-- Self-hosted media streaming with Jellyfin
-- Private cloud storage with Nextcloud
+- Repurposed laptop hardware configured as headless Fedora Server.
+- Docker Compose deployment across multiple self-hosted applications.
+- Separate Docker networks for individual application stacks.
+- Tailnet-only remote access through Tailscale, with HTTPS service access provided by Tailscale Serve.
+- SSH hardening with root login disabled and key-based authentication.
+- Container hardening through read-only root filesystems, no-new-privileges, and Docker's default seccomp profile.
+- Persistent storage configuration for containerized applications.
+- Service availability monitoring with Uptime Kuma.
 
 ---
 
