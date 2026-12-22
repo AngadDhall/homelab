@@ -1,0 +1,29 @@
+services:
+  filebrowser-quantum:
+    image: ghcr.io/gtsteffaniak/filebrowser:stable
+    container_name: filebrowser-quantum
+    restart: unless-stopped
+
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    tmpfs:
+      - /tmp
+
+    volumes:
+      - ./data:/home/filebrowser/data
+      - /srv/media:/srv
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
+
+    ports:
+      - "127.0.0.1:8082:8080"
