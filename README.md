@@ -98,23 +98,28 @@ SSH is used for remote server administration, while Tailscale Serve provides HTT
 
 ## Security
 
-Current security practices include:
+Security is a consideration across the homelab's network infrastructure, host configuration, and containerized applications. The server is designed to minimize unnecessary network exposure and restrict container privileges.
 
-- Remote access through Tailscale
-- Fedora firewall
-- Docker container isolation
-- No intentionally exposed public services (remote access is provided via Tailscale)
-- Regular system updates
+| Area | Security Measures |
+|---------|---------|
+| Network Access | Tailscale-only access; no public port forwarding or direct public exposure of services. |
+| Host Firewall | `firewalld` configured to manage host network access. |
+| SSH | Root login disabled; SSH key-based authentication; SSH access restricted to the tailnet. |
+| Container Filesystems | Read-only root filesystems enabled for containerized services. |
+| Container Privileges | `no-new-privileges` enabled where supported. |
+| System Call Filtering | Docker's default seccomp profile applied to containerized processes. |
+| Web Access | HTTPS provided through Tailscale Serve. |
 
-The server is intended for private use and is not directly exposed to the public Internet.
+These measures reduce the homelab's attack surface and limit the privileges available to containerized applications.
 
-Future improvements:
+###Future improvements:
 
-- SSH key authentication
-- Automated backups
-- NAS integration
-- Pi-hole or AdGuard Home
-- Reverse proxy (if needed)
+| Improvement | Rationale |
+|---------|---------|
+| Automated Backups | Introduce a dedicated backup solution and storage. |
+| NAS Integration | Expand storage capacity and centralized data management. |
+| Pi-hole / AdGuard Home | Explore network-wide DNS filtering once router administration is available. |
+| Reverse Proxy | Evaluate if future services require additional routing or access management. |
 
 ---
 
