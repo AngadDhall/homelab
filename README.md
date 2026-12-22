@@ -1,6 +1,6 @@
 # Fedora Homelab
 
-A personal homelab built on Fedora Server 44 focused on Linux system administration, containerization, networking, infrastructure security, and self-hosted services.
+A personal homelab built on Fedora Server 44, focused on Linux system administration, containerization, networking, infrastructure security, and self-hosted services.
 
 The infrastructure runs on repurposed laptop hardware and uses Docker Compose to deploy and manage a collection of self-hosted applications. Remote administration and service access are handled through Tailscale, with an emphasis on minimizing network exposure and hardening containerized workloads.
 
@@ -13,7 +13,7 @@ This repository documents the architecture, configuration, security practices, a
 - Develop practical Linux administration skills through managing a headless Fedora Server.
 - Gain experience deploying and maintaining containerized applications using Docker and Docker Compose.
 - Design and manage network infrastructure for remote access and service isolation.
-- Implement infrastructure security for host systems and containerized workloads.
+- Implement security practices for host systems and containerized workloads.
 - Build and maintain reliable self-hosted services using persistent storage.
 - Document infrastructure architecture, configuration, troubleshooting, and security decisions.
 
@@ -45,7 +45,7 @@ This repository documents the architecture, configuration, security practices, a
 | Containerization | Docker Engine, Docker Compose |
 | Networking & Remote Access | Tailscale, OpenSSH |
 | Network Security | firewalld |
-| Container Security | Read-only root filesystems, no-new-privileges, seccomp |
+| Container Security | Read-only root filesystems, no-new-privileges, Docker's default seccomp profile |
 | Infrastructure Monitoring | Uptime Kuma |
 | File Synchronization | Syncthing |
 
