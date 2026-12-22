@@ -45,24 +45,9 @@ This repository documents the architecture, configuration, security practices, a
 | Containerization | Docker Engine, Docker Compose |
 | Networking & Remote Access | Tailscale, OpenSSH |
 | Network Security | firewalld |
-| System Administration | Linux, systemd |
 | Container Security | Read-only root filesystems, no-new-privileges, seccomp |
 | Infrastructure Monitoring | Uptime Kuma |
 | File Synchronization | Syncthing |
-
----
-
-## Self-Hosted Applications
-
-- Filebrowser
-- Immich
-- Jellyfin
-- Navidrome
-- Radicale
-- slskd
-- Syncthing
-- Uptime Kuma
-- Vikunja
 
 ---
 
@@ -72,7 +57,7 @@ This repository documents the architecture, configuration, security practices, a
 |---------|---------|
 | Filebrowser Quantum | Web-based file management and access to server storage. |
 | Immich | Self-hosted photo and video management and backup. |
-| Jellyfun | Self-hosted media streaming and management. |
+| Jellyfin | Self-hosted media streaming and management. |
 | Navidrome | Self-hosted music streaming server. |
 | Radicale | Lightweight CalDAV and CardDAV server for calendar and contact synchronization. |
 | slskd | Web-based client for the Soulseek P2P file-sharing network. |
@@ -80,7 +65,7 @@ This repository documents the architecture, configuration, security practices, a
 | Vikunja | Self-hosted task and project management. |
 | Uptime Kuma | Self-hosted service availability monitoring. |
 
-All services are deployed as isolated Docker containers using Docker Compose and persistent volumes for data storage.
+All services are deployed using Docker Compose, with persistent storage configured for application data.
 
 --- 
 
