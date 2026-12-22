@@ -179,14 +179,14 @@ The core server infrastructure and self-hosted services are deployed and functio
 
 # Repository Structure
 
-`homelab/
+homelab/
 ├── diagrams/       # Network and infrastructure diagrams
 ├── docker/         # Docker Compose configurations
 ├── docs/           # Technical documentation
 ├── screenshots/    # Screenshots of deployed services
 ├── .gitignore
 ├── LICENSE
-└── README.md`
+└── README.md
 
 ---
 
