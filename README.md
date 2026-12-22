@@ -1,8 +1,10 @@
 # Fedora Homelab
 
-A personal homelab built on Fedora Server 44 to learn Linux system administration, containerization, networking, self-hosting, and infrastructure management.
+A personal homelab built on Fedora Server 44 focused on Linux system administration, containerization, networking, infrastructure security, and self-hosted services.
 
-The server currently hosts several self-hosted services including Jellyfin, Nextcloud, and Uptime Kuma, and is remotely administered through SSH and Tailscale. This project serves both as a daily-use personal server and a platform on which to learn more about networking and Linux.
+The infrastructure runs on a repurposed laptop hardware and uses Docker Compose to deploy and manage a collection of self-hosted applications. Remote administration and service access are handled through Tailscale, with an emphasis on minimizing network exposure and hardening containerized workloads.
+
+This repository documents the architecture, configuration, security practices, and ongoing maintenance of the homelab.
 
 ---
 
