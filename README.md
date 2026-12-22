@@ -30,7 +30,7 @@ This repository documents the architecture, configuration, security practices, a
 |-----------|---------------|
 | Host | 2021 Razer Blade 14 |
 | CPU | AMD Ryzen 9 5900HX |
-| GPU | Nvidia RTX 3070m |
+| GPU | Nvidia GeForce RTX 3070 Laptop GPU |
 | Memory | 16 GB DDR4 |
 | Storage | 1 TB NVMe SSD |
 | Operating System | Fedora Server 44 |
@@ -39,16 +39,29 @@ This repository documents the architecture, configuration, security practices, a
 
 ## Software Stack 
 
-- Fedora Server 44
-- Docker Engine
-- Docker Compose
-- Tailscale
+| Category | Technologies |
+|-----------|---------------|
+| Operating System | Fedora Server 44 |
+| Containerization | Docker Engine, Docker Compose |
+| Networking & Remote Access | Tailscale, OpenSSH |
+| File Synchronization | Syncthing |
+| System Administration | Linux, systemd, firewalld |
+| Container Security | Read-only root filesystems, Docker security options |
+| Infrastructure Monitoring | Uptime Kuma |
+
+---
+
+## Self-Hosted Applications
+
+- Filebrowser
+- Immich
 - Jellyfin
-- Nextcloud
+- Navidrome
+- Radicale
+- slskd
+- Syncthing
 - Uptime Kuma
-- Cockpit
-- OpenSSH
-- WinSCP (SFTP)
+- Vikunja
 
 ---
 
