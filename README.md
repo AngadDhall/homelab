@@ -71,20 +71,27 @@ All services are deployed using Docker Compose, with persistent storage configur
 
 ## Network Overview
 
+The homelab uses Tailscale as its exclusive network access method. All remote administration and access to self-hosted services take place over a private tailnet, regardless of whether client devices are connected to the same local network as the server.
+
+Tailscale provides connectivity between the Fedora Server and authorized client devices without requiring router administration, public port forwarding, or public exposure of application services.
+
+SSH is used for remote server administration, while Tailscale Serve provides HTTPS access to supported web applications. Docker handles application deployment and container networking through separate Compose-managed networks.
+
 ```text
-                 Internet
-                     │
-        Apartment Network / Router
-                     │
-             Fedora Server
-             ├────────────────────┐
-             │                    │
-        Docker Engine         Tailscale
-             │                    │
-             ├── Jellyfin      MacBook
-             ├── Nextcloud     Windows PC
-             ├── Uptime Kuma   iPhone
-             └── Cockpit
+                         Internet
+                            |
+                      Home Router
+                            |
+                     Fedora Server 44
+                       /          \
+                      /            \
+               Docker Engine      Tailscale
+                    |                 |
+             Docker Compose        Tailnet
+                Networks           /  |  \
+                  |               /   |   \
+             Self-Hosted      MacBook PC  iPhone
+               Services
 ```
 
 ---
