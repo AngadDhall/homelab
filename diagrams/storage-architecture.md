@@ -17,12 +17,6 @@ flowchart TB
     subgraph Docker["/srv/docker"]
         Compose["Application Compose Projects"]
 
-        subgraph Immich["Immich"]
-            Uploads["Media Upload Storage"]
-            Database["PostgreSQL Database Data"]
-            ImmichConfig["Application Configuration"]
-        end
-
         subgraph Navidrome["Navidrome"]
             NavData["Application Data"]
         end
@@ -35,6 +29,11 @@ flowchart TB
         subgraph Other["Other Application Data"]
             AppData["Application-Specific Data Directories"]
         end
+    end
+
+    subgraph HostStorage["Host Bind-Mounted Storage"]
+        Uploads["Immich Media Uploads<br/>UPLOAD_LOCATION"]
+        Database["PostgreSQL Data<br/>DB_DATA_LOCATION"]
     end
 
     subgraph Media["/srv/media"]
@@ -58,6 +57,7 @@ flowchart TB
     end
 
     Host --> Docker
+    Host --> HostStorage
     Host --> Media
     Host --> Volumes
 
@@ -67,12 +67,12 @@ flowchart TB
     ImmichML --> ModelCache
 
     NavContainer --> NavData
-    NavContainer --> Music
+    NavContainer -->|Read-only bind mount| Music
 
     VikContainer --> VikDB
     VikContainer --> VikFiles
 
-    SyncContainer --> Documents
+    SyncContainer -->|Bind mount| Documents
 
     classDef host fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef storage fill:#dbeafe,stroke:#2563eb,color:#172554
@@ -80,7 +80,7 @@ flowchart TB
     classDef container fill:#fef3c7,stroke:#d97706,color:#78350f
 
     class Host host
-    class Compose,Uploads,Database,ImmichConfig,NavData,VikDB,VikFiles,AppData,Music,Documents storage
+    class Compose,NavData,VikDB,VikFiles,AppData,Uploads,Database,Music,Documents storage
     class Valkey,ModelCache volume
     class ImmichServer,ImmichDB,ImmichRedis,ImmichML,NavContainer,VikContainer,SyncContainer container
 ```
@@ -89,9 +89,15 @@ flowchart TB
 
 ### Application-Specific Storage
 
-Application-specific data is primarily maintained under `/srv/docker`, organized by application or Compose project.
+Application deployment files and application-specific data are primarily maintained under `/srv/docker`, organized by application or Compose project.
 
 This includes application databases, configuration data, and other persistent files.
+
+### Immich Storage
+
+Immich uses host bind mounts for media uploads and PostgreSQL database data. Their host locations are configured through the `UPLOAD_LOCATION` and `DB_DATA_LOCATION` environment variables.
+
+Immich also uses Docker-managed named volumes for Valkey data and the machine-learning model cache.
 
 ### Shared Media and Documents
 
@@ -107,6 +113,7 @@ Examples include:
 Named Docker volumes are used where application data benefits from Docker-managed persistent storage.
 
 Immich uses named volumes for:
+
 - Valkey data.
 - Machine-learning model cache.
 
