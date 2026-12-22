@@ -1,1 +1,26 @@
+services:
+  slskd:
+    image: slskd/slskd:latest
+    container_name: slskd
+    restart: unless-stopped
 
+    user: "1000:1000"
+
+    read_only: true
+    tmpfs:
+      - /tmp:rw,exec,nosuid,nodev,size=64m
+
+    ports:
+      - "127.0.0.1:5030:5030"
+      - "127.0.0.1:5031:5031"
+
+
+    environment:
+      - SLSKD_REMOTE_CONFIGURATION=true
+      - SLSKD_USERNAME=${SLSKD_SERVICE_USERNAME}
+      - SLSKD_PASSWORD=${SLSKD_SERVICE_PASSWORD}
+      - DOTNET_BUNDLE_EXTRACT_BASE_DIR=/tmp/.net
+
+    volumes:
+      - ./config:/app
+      - /srv/media/music:/music:ro
