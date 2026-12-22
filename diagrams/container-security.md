@@ -14,11 +14,11 @@ flowchart TB
 
     subgraph Docker["Docker Engine"]
         Runtime["Container Runtime"]
-        Seccomp["Default Docker seccomp profile"]
-        Isolation["Container Isolation"]
+        Processes["Container Processes"]
+        Seccomp["Default Docker seccomp Profile"]
 
-        Runtime --> Seccomp
-        Runtime --> Isolation
+        Runtime --> Processes
+        Seccomp -.->|System call filtering| Processes
     end
 
     Host --> Docker
@@ -32,21 +32,18 @@ flowchart TB
     subgraph Selective["Additional Controls Where Configured"]
         NNP["no-new-privileges"]
         Caps["Capability Restrictions"]
-        Users["Explicit Container Users"]
+        Users["Configured or Image-defined Users"]
     end
 
-    subgraph Storage["Persistent Storage"]
+    subgraph Storage["Persistent and Mounted Storage"]
         Bind["Bind Mounts"]
         Volumes["Docker Volumes"]
         ReadOnlyMount["Read-only Mounts Where Appropriate"]
     end
 
-    Isolation --> Universal
-    Isolation --> Selective
-    Isolation --> Storage
-
-    ReadOnly --> Tmpfs
-    ReadOnly --> Storage
+    Processes --> Universal
+    Processes --> Selective
+    Processes --> Storage
 
     classDef host fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef engine fill:#dbeafe,stroke:#2563eb,color:#172554
@@ -55,7 +52,7 @@ flowchart TB
     classDef storage fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
 
     class Host host
-    class Runtime,Seccomp,Isolation engine
+    class Runtime,Processes,Seccomp engine
     class ReadOnly,Tmpfs,SeccompActive universal
     class NNP,Caps,Users selective
     class Bind,Volumes,ReadOnlyMount storage
@@ -81,7 +78,7 @@ Filebrowser Quantum uses `cap_drop: ALL` to remove Linux capabilities from its c
 
 ### Container Users
 
-Explicit container users are configured where appropriate:
+Container user configuration varies by application:
 
 - Navidrome: UID 1000, GID 1000.
 - slskd: UID 1000, GID 1000.
