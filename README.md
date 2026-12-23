@@ -205,6 +205,7 @@ These measures reduce the homelab's attack surface and limit the privileges avai
 
 - NAS integration
 - Automated backups
+- Convert Docker from rootful to rootless
 - Pi-hole or AdGuard Home
 
 ---
