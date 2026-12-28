@@ -56,7 +56,6 @@ The current deployment includes the following Compose projects:
 | Jellyfin | `jellyfin/` | `compose.yml` |
 | Navidrome | `navidrome/` | `compose.yml` |
 | Radicale | `radicale/` | `compose.yml` |
-| slskd | `slskd/` | `compose.yml` |
 | Syncthing | `syncthing/` | `compose.yml` |
 | Uptime Kuma | `uptime-kuma/` | `compose.yml` |
 | Vikunja | `vikunja/` | `compose.yml` |
