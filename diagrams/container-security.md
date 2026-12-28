@@ -81,7 +81,6 @@ Filebrowser Quantum uses `cap_drop: ALL` to remove Linux capabilities from its c
 Container user configuration varies by application:
 
 - Navidrome: UID 1000, GID 1000.
-- slskd: UID 1000, GID 1000.
 - Vikunja: UID 1000.
 
 Filebrowser Quantum and Radicale also run under their respective image-defined application users.
