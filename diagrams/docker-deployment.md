@@ -61,12 +61,6 @@ flowchart TB
         RC --- RN
     end
 
-    subgraph Slsk["slskd Compose Project"]
-        SC["slskd Container"]
-        SN["slskd_default"]
-        SC --- SN
-    end
-
     subgraph Syn["Syncthing Compose Project"]
         SYC["Syncthing Container"]
         SYN["syncthing_default"]
