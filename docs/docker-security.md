@@ -86,15 +86,17 @@ This separation helps preserve application data while limiting the writable file
 
 ## 6. Image and Container Management
 
-Container images are currently updated manually rather than through an automated image-update service.
+Container image updates are managed through a custom maintenance script that automates routine updates across deployed Docker Compose projects.
 
-Updates are performed using Docker Compose, allowing new images to be retrieved and containers to be recreated using their existing deployment configurations.
+The script is located at [`scripts/server-update.sh`](../scripts/server-update.sh) in the repository and is executed through a systemd service and timer on the Fedora Server host.
 
-This approach provides direct control over when application updates are introduced and allows changes to be reviewed before deployment.
+During execution, the script discovers Docker Compose projects within `/srv/docker`, retrieves updated images using `docker compose pull`, and recreates containers using `docker compose up -d`.
 
-Manual updates also provide an opportunity to identify compatibility issues and verify application functionality after containers are recreated.
+This centralized approach simplifies routine image maintenance while retaining the ability to manage and update individual application stacks independently through Docker Compose.
 
-Automated image-update workflows may be considered in the future, but are not currently part of the deployment.
+The maintenance script also updates Fedora packages and checks whether a system reboot is recommended following updates. Additional details about its execution, scheduling, and behavior are documented in `maintenance.md`.
+
+Container image updates do not include independent application-level health verification. Service availability is monitored separately through Uptime Kuma, with additional checks performed manually when necessary.
 
 ## 7. Security Verification
 
@@ -114,12 +116,11 @@ These checks provide a way to verify that the intended security controls are act
 
 ## 8. Limitations and Future Improvements
 
-The current deployment incorporates several container hardening measures, but additional security improvements remain possible.
+The current deployment incorporates several container hardening measures and automated maintenance procedures, but additional security improvements remain possible.
 
 Potential future improvements include:
 
 - **Rootless Docker:** Running the Docker daemon and containers without root-level daemon privileges to reduce the potential impact of container or daemon compromise.
-- **Automated image updates:** Evaluating automated update workflows while retaining control over application compatibility and deployment stability.
 - **More granular capability restrictions:** Reviewing the default Linux capability set and dropping unnecessary capabilities from individual containers.
 - **Additional security restrictions:** Evaluating further container-level restrictions, including more specific seccomp policies and filesystem permissions.
 
