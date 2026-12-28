@@ -23,7 +23,7 @@ Each application stack is deployed through Docker Compose, with containers runni
 
 None of the currently deployed containers use privileged mode. This avoids granting containers the broad host-level access associated with privileged execution.
 
-Container processes run under their configured application users where specified. For example, slskd and Navidrome explicitly use UID and GID `1000:1000`, while Vikunja uses UID `1000`. Containers without an explicit user override rely on the default user configuration defined by their respective images.
+Container processes run under their configured application users where specified. For example, Navidrome explicitly use UID and GID `1000:1000`, while Vikunja uses UID `1000`. Containers without an explicit user override rely on the default user configuration defined by their respective images.
 
 The `no-new-privileges` security option is explicitly enabled for Filebrowser Quantum and Radicale. This prevents processes within those containers from gaining additional privileges through mechanisms such as setuid or setgid executables.
 
