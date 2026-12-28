@@ -21,6 +21,17 @@ This repository documents the architecture, configuration, security practices, a
 
 ## Screenshots
 ![fastfetch](screenshots/host/host-system.png)
+![Docker Containers](screenshots/host/docker-containers.png)
+![Container Security](screenshots/security/container-security.png)
+![Filebrowser Quantum](screenshots/services/filebrowser-quantum.png)
+![Immich](screenshots/services/immich.png)
+![Jellyfin](screenshots/services/jellyfin.png)
+![Linkding](screenshots/services/linkding.png)
+![Navidrome](screenshots/services/navidrome.png)
+![Radicale](screenshots/services/radicale.png)
+![Syncthing](screenshots/services/syncthing.png)
+![Uptime Kuma](screenshots/services/uptime-kuma.png)
+![Vikunja](screenshots/services/vikunja.png)
 
 ---
 
