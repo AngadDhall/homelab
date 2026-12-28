@@ -62,12 +62,11 @@ This architecture separates the client-facing HTTPS endpoint from the applicatio
 | Uptime Kuma | 8445 | `127.0.0.1:3001` |
 | Filebrowser Quantum | 8446 | `127.0.0.1:8082` |
 | Syncthing Web UI | 8448 | `127.0.0.1:8384` |
-| slskd Web UI | 8449 | `127.0.0.1:5030` |
 | Immich | 8450 | `127.0.0.1:2283` |
 | Radicale | 8451 | `127.0.0.1:5232` |
 | Vikunja | 8452 | `127.0.0.1:3456` |
 
-All configured endpoints are restricted to the tailnet. The listed Syncthing and slskd endpoints provide access to their web interfaces; they do not describe every network port or protocol used by those applications.
+All configured endpoints are restricted to the tailnet. The listed Syncthing endpoint provides access to its web interface; it does not describe every network port or protocol used by that application.
 
 ### Access Flow
 
@@ -81,7 +80,7 @@ All configured endpoints are restricted to the tailnet. The listed Syncthing and
 
 Self-hosted applications are deployed using Docker Compose. Each application stack uses its own Docker-managed bridge network, allowing containers within the same stack to communicate internally.
 
-The current deployment includes separate networks for Filebrowser Quantum, Immich, Jellyfin, Navidrome, Radicale, slskd, Syncthing, and Vikunja.
+The current deployment includes separate networks for Filebrowser Quantum, Immich, Jellyfin, Navidrome, Radicale, Syncthing, and Vikunja.
 
 Immich's application server, machine-learning service, PostgreSQL database, and Redis service share the `immich_default` network.
 
