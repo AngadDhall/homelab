@@ -46,8 +46,8 @@ This repository documents the architecture, configuration, security practices, a
 | Networking & Remote Access | Tailscale, OpenSSH |
 | Network Security | `firewalld` |
 | Container Security | Read-only root filesystems, `no-new-privileges`, Docker's default `seccomp` profile |
-| Infrastructure Monitoring | Uptime Kuma |
-| File Synchronization | Syncthing |
+| Service Management | systemd |
+| Automation | Bash |
 
 ---
 
@@ -150,6 +150,8 @@ These measures reduce the homelab's attack surface and limit the privileges avai
 - Persistent storage management.
 - Infrastructure monitoring and troubleshooting.
 - Technical documentation and configuration management.
+- Shell scripting and Linux system maintenance automation.
+- systemd service and timer configuration.
 
 ---
 
@@ -180,6 +182,8 @@ These measures reduce the homelab's attack surface and limit the privileges avai
 - Removed Nextcloud from the active deployment.
 - Updated Uptime Kuma from version 1 to version 2 while retaining existing monitoring data.
 - Refined Docker Compose configurations and service networking.
+- Implemented Automated Fedora and Docker maintenance using a custom Bash script and systemd timer.
+- Added Linkding for self-hosted bookmark management.
 
 **Network and Remote Access**
 
@@ -256,6 +260,7 @@ homelab/
 - Container hardening through read-only root filesystems, `no-new-privileges`, and Docker's default `seccomp` profile.
 - Persistent storage configuration for containerized applications.
 - Service availability monitoring with Uptime Kuma.
+- Automated Fedora and Docker maintenance using Bash and systemd.
 
 ---
 
