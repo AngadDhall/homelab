@@ -45,7 +45,6 @@ flowchart TB
         Kuma["Uptime Kuma"]
         FB["Filebrowser Quantum"]
         Syn["Syncthing Web UI"]
-        Slsk["slskd Web UI"]
         Imm["Immich"]
         Rad["Radicale"]
         Vik["Vikunja"]
@@ -60,7 +59,6 @@ flowchart TB
     Serve --> P3 --> Kuma
     Serve --> P4 --> FB
     Serve --> P5 --> Syn
-    Serve --> P6 --> Slsk
     Serve --> P7 --> Imm
     Serve --> P8 --> Rad
     Serve --> P9 --> Vik
