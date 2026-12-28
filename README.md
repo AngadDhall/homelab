@@ -19,6 +19,30 @@ This repository documents the architecture, configuration, security practices, a
 
 ---
 
+## Security Rationale
+
+Because this homelab hosts personal services and data, limiting access to trusted devices was a primary design consideration. Exposing services through conventional public port forwarding would make their network endpoints reachable from the public internet, increasing their exposure to automated scanning, unauthorized access attempts, and potential exploitation.
+
+The addition of a server also introduces new attack surface through its operating system, network services, containerized applications, exposed ports, and software dependencies. Rather than treating the server as inherently trusted, I approached it as an additional system that needed to be secured and maintained.
+
+To reduce unnecessary exposure, I implemented Tailscale as the exclusive method of remote access, avoiding direct public exposure of application services. I also applied host-level and container-level security controls, including firewall configuration, SSH hardening, read-only container filesystems, privilege restrictions, and seccomp filtering.
+
+The goal was not to eliminate the attack surface entirely, which is not realistic, but to minimize unnecessary exposure, restrict available privileges, and reduce the potential impact of a compromised component.
+
+---
+
+## Professional Relevance
+
+Although this infrastructure is designed for personal use rather than enterprise-scale deployment, the security principles and operational practices involved are applicable to professional infrastructure and systems administration.
+
+Deploying and maintaining the homelab has provided practical experience identifying the attack surface introduced by new services, evaluating their network and privilege requirements, and applying controls to reduce unnecessary exposure. These considerations are relevant when deploying applications, managing infrastructure, and maintaining production systems.
+
+In a professional environment, I would apply the same approach by evaluating the security implications of infrastructure changes, following the principle of least privilege, limiting unnecessary network access, and considering how new services and dependencies affect the overall security posture of an environment.
+
+The project has also provided practical experience balancing security controls with application compatibility, availability, and maintainability—an important consideration when hardening systems that must remain operational.
+
+---
+
 ## Screenshots
 ![fastfetch](screenshots/host/host-system.png)
 ![Docker Containers](screenshots/host/docker-containers.png)
