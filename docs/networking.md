@@ -61,6 +61,7 @@ This architecture separates the client-facing HTTPS endpoint from the applicatio
 | Jellyfin | 8444 | `127.0.0.1:8096` |
 | Uptime Kuma | 8445 | `127.0.0.1:3001` |
 | Filebrowser Quantum | 8446 | `127.0.0.1:8082` |
+| Linkding | 8447 | `127.0.0.1:8083` |
 | Syncthing Web UI | 8448 | `127.0.0.1:8384` |
 | Immich | 8450 | `127.0.0.1:2283` |
 | Radicale | 8451 | `127.0.0.1:5232` |
@@ -80,7 +81,7 @@ All configured endpoints are restricted to the tailnet. The listed Syncthing end
 
 Self-hosted applications are deployed using Docker Compose. Each application stack uses its own Docker-managed bridge network, allowing containers within the same stack to communicate internally.
 
-The current deployment includes separate networks for Filebrowser Quantum, Immich, Jellyfin, Navidrome, Radicale, Syncthing, and Vikunja.
+Docker Compose creates project-scoped networks for application stacks, providing logical separation between unrelated services. Containers belonging to the same application stack can communicate through their respective networks without requiring direct connectivity to other application stacks.
 
 Immich's application server, machine-learning service, PostgreSQL database, and Redis service share the `immich_default` network.
 
