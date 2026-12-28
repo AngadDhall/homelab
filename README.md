@@ -60,7 +60,7 @@ This repository documents the architecture, configuration, security practices, a
 | Jellyfin | Self-hosted media streaming and management. |
 | Navidrome | Self-hosted music streaming server. |
 | Radicale | Lightweight CalDAV and CardDAV server for calendar and contact synchronization. |
-| slskd | Web-based client for the Soulseek P2P file-sharing network. |
+| Linkding | Self-hosted bookmark management |
 | Syncthing | Continuous file synchronization between devices. |
 | Uptime Kuma | Self-hosted service availability monitoring. |
 | Vikunja | Self-hosted task and project management. |
