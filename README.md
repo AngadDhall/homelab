@@ -20,7 +20,7 @@ This repository documents the architecture, configuration, security practices, a
 ---
 
 ## Screenshots
-*(Coming soon)*
+<img src="screenshots/host/host-system.png alt="fastfetch">
 
 ---
 
